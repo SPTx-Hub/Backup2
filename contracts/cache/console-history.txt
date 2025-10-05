@@ -1,0 +1,107 @@
+await tx.waitx.hash
+const tx = await c.issue(certId, fileHash, cid, { gasLimit: gas });
+// ===== ส่งธุรกรรมจริง =====
+const gas =
+const est = await ethers.provider.estimateGas(txReq); // returns bigint ใน ethers v6
+txReq.from = await signer.getAddress();
+// ใส่ from ให้ชัดเพื่อความแน่นอน
+const txReq = await c.issue.populateTransaction(certId, fileHash, cid);
+// ใช้ populateTransaction + provider.estimateGas เพื่อเลี่ยงปัญหา c.estimateGas['issue']
+// ===== ประเมินแก๊ส (วิธีที่ compatible) =====
+await c.issue.staticCall(certId, fileHash, cid);
+// ===== จำลองก่อนส่งจริง (ถ้า revert จะ throw พร้อมเหตุผล) =====
+// (กันการออtry { console.log('isValid  =', await c.isValid(certId, fileHash)); } catch {}
+try { console.log('isIssuer =', await c.isIssuer(await signer.getAddress())); } catch {}
+// (เช็คสิทธิ์ผู้ออกเอกสาร ถ้ามีฟังก์ชันนี้)
+;
+const [signer] = await ethers.getSigners()const c = new ethers.Contract(ADDR, ABI, signer)
+];
+  'function isValid(bytes32,bytes32) view returns (bool)'
+  'function isIssuer(address) view returns (bool)',
+  'function issue(bytes32,bytes32,string)',
+const ABI = [
+// ===== เตรียมสัญญา =====
+id     = 'QmdYSQjFBdnaf6yVPUcu7HKQ9RKFY3hZKKWS1ubUwqgrpk';
+const fileHash= '0x47dfee2706a02a92138d6ce5const c
+const certId  = '0x21f7be3d10dbd061bbbf37f2a576f61b8b621a92cb09b616caa25fd74475b7a2';
+const ADDR    = '0 // contract address
+// ===== กรอกให้ตรงของคุณ =====
+tx.hash
+await tx.wait();
+const tx = await c.issue(certId, fileHash, cid, { gasLimit: gas });
+// ===== ส่งธุรกรรมจริง =====
+const gas = (est * 120n) / 100n; // กันเผื่อ ~20%
+const est = await ethers.provider.estimateGas(txReq); // returns bigint ใน ethers v6
+txReq.from = await signer.getAddress();
+// ใส่ from ให้ชัดเพื่อความแน่นอน
+const txReq = await c.issue.populateTransaction(certId, fileHash, cid);
+// ใช้ populateTransaction + provider.estimateGas เพื่อเลี่ยงปัญหา c.estimateGas['issue']
+// ===== ประเมินแก๊ส (วิธีที่ compatible) =====
+await c.issue.staticCall(certId, fileHash, cid);
+// ===== จำลองก่อนส่งจริง (ถ้า revert จะ throw พร้อมเหตุผล) =====
+try { console.log('isValid  =', await c.isValid(certId, fileHash)); } catch {}
+// (กันการออกซ้ำ ถ้ามีฟังก์ชันนี้)
+try { console.log('isIssuer =', await c.isIssuer(await signer.getAddress())); } catch {}
+// (เช็คสิทธิ์ผู้ออกเอกสาร ถ้ามีฟังก์ชันนี้)
+const c = new ethers.Contract(ADDR, ABI, signer);
+const [signer] = await ethers.getSigners();
+];
+  'function isValid(bytes32,bytes32) view returns (bool)'
+  'function isIssuer(address) view returns (bool)',
+  'function issue(bytes32,bytes32,string)',
+const ABI = [
+// ===== เตรียมสัญญา =====
+id     = 'QmdYSQjFBdnaf6yVPUcu7HKQ9RKFY3hZKKWS1ubUwqgrpk';
+const fileHash= '0x47dfee2706a02a92138d6ce5const c
+const certId  = '0x21f7be3d10dbd061bbbf37f2a576f61b8b621a92cb09b616caa25fd74475b7a2';
+const ADDR    = '0x0B6ad0255d9ea7dDF9f9a06cAb78f22AAbEa3035';        // contract address
+// ===== กรอกให้ตรงของคุณ =====
+tx.hash
+await tx.wait();
+const tx  = await c.issue(certId, fileHash, cid, { gasLimit: gas });
+const gas = est * 120n / 100n;
+const est = await (c.estimateGas)['issue'](certId, fileHash, cid);
+// ประเมินแก๊ส + ส่งจริง
+await c.issue.staticCall(certId, fileHash, cid);
+// ตรวจล่วงหน้า
+const c = new ethers.Contract(ADDR, ABI, s);
+const [s] = await ethers.getSigners();
+];
+  'function isValid(bytes32,bytes32) view returns (bool)'
+  'function isIssuer(address) view returns (bool)',
+  'function issue(bytes32,bytes32,string)',
+const ABI=[
+const cid='QmdYSQjFBdnaf6yVPUcu7HKQ9RKFY3hZKKWS1ubUwqgrpk';
+const file0df26f8fb1556d84d3f085';
+const certId='0x21f7be3d10dbd061bbbf37f2a576f61b8b621a92cb09b616caa25fd74475b7a2';
+const ADDR='0x0B6ad0255d9ea7dDF9f9a06cAb78f22AAbEa3035';
+}
+  } catch {}
+    console.log("EVENT:", parsed.name, "FROM:", log.address);
+    const parsed = iface.parseLog({ topics: log.topics, data: log.data });
+  try {
+for (const log of r.logs) {
+const iface = (await ethers.getContractFactory("CertificateRegistry")).interface;
+// (ทางเลือก) ถอดอีเวนต์เพื่อชี้ชัดว่าอันไหนคือ "Issued"
+r.logs.map(l => l.address);
+// ดู address ที่ปล่อยอีเวนต์ (ตัวหนึ่งจะเป็น CertificateRegistry)
+const r = await ethers.provider.getTransactionReceipt(txHash);
+const txHash = "0x78ecc2bd75be0d745b47ed1b539e2449e89fd82b47c7d79459af304a15f36343";
+await c.isValid(certId, fileHash) 
+const fileHash = "0x04cd9295619d1909ced508d198883ce5145c88d93253a364185b7fe6d3e97c6a";
+const certId   = "0xebcc85993e4bd5336d282182d689c8a420913cf10eb05d0b711d8632921e858b";
+const c = await ethers.getContractAt("CertificateRegistry", tx.to);
+await ethers.provider.getCode(tx.to)
+const tx = await ethers.provider.getTransaction(txHash);
+const txHash = "0x78ecc2bd75be0d745b47ed1b539e2449e89fd82b47c7d79459af304a15f36343";
+tx.to    
+const tx = await ethers.provider.getTransaction(tx
+const txHash = "0x78ecc2bd75be0d745b47ed1b539e2449e89fd82b47c7d79459af304a15f36343";
+await c.addIssuer(ASMiTnFfMhw5DUS7WQYARkbW6FtzydRiWug1HTAZz9zq);
+const c = C.attach(addr);
+const C = await ethers.getContractFactory("CertificateRegistry");
+const [owner] = await ethers.getSigners();
+const addr = "0xACd0954829255312688E14e91c35A39B575e473F";
+cs
+exit
+ex

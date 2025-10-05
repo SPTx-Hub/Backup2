@@ -1,0 +1,15 @@
+{
+  "name": "blockchain-cert-mvp-starter",
+  "private": true,
+  "scripts": {
+    "cert:issue": "node tools/make-cert-assets.js",
+    "hardhat:compile": "cd contracts && npx hardhat compile",
+    "hardhat:test": "cd contracts && npx hardhat test",
+    "hardhat:deploy:amoy": "npx hardhat run contracts/scripts/deploy.cjs --network amoy",
+    "web:dev": "pnpm --filter web dev",
+    "web:build": "pnpm --filter web build",
+    "web:start": "pnpm --filter web start"
+
+  },
+  "devDependencies": {}
+}
