@@ -1,0 +1,60 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  password   String   // bcrypt hash
+  wallet     String?  @unique
+  role       Role     @default(LEARNER)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+enum Role {
+  LEARNER
+  ISSUER
+  ADMIN
+}
+
+model Institution {
+  id         String     @id @default(cuid())
+  name       String
+  status     InstStatus @default(PENDING)
+  ownerId    String
+  owner      User       @relation(fields: [ownerId], references: [id])
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  wallets    Whitelist[]
+}
+
+enum InstStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Whitelist {
+  id             String       @id @default(cuid())
+  institutionId  String
+  institution    Institution  @relation(fields: [institutionId], references: [id])
+  wallet         String       @unique
+  active         Boolean      @default(true)
+  updatedAt      DateTime     @updatedAt
+}
+
+model Audit {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  target    String?
+  meta      String?
+  ip        String?
+  createdAt DateTime @default(now())
+}
